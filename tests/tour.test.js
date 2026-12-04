@@ -15,6 +15,15 @@ const free = () => new Promise((r) => { const s = net.createServer().listen(0, '
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mk = (n) => fs.mkdtempSync(path.join(os.tmpdir(), n));
 
+// app.js finishes its first load asynchronously and then calls into the other scripts; a deferred script listed after it may not have run yet
+// ("PNTour is not defined" replaced the note list with a load error when the notes arrived first).
+test('app.js is the last deferred script, so everything it calls after the first load exists', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const scripts = [...html.matchAll(/<script defer src="([^"]+)">/g)].map((m) => m[1]);
+  assert.ok(scripts.includes('tour.js'));
+  assert.equal(scripts.at(-1), 'app.js');
+});
+
 test('first-run tour: auto-starts only for an empty folder, adds sample notes safely, can be skipped and retaken', { skip: !CHROME && 'Chrome not found', timeout: 90000 }, async () => {
   const dirE = mk('plainnote-tour-e-'), dirF = mk('plainnote-tour-f-'), prof = mk('plainnote-tour-p-');
   fs.writeFileSync(path.join(dirF, 'Mine.md'), '# Mine\nhello');

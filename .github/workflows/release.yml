@@ -53,8 +53,19 @@ jobs:
         if: runner.os == 'macOS'
         env:
           SIGN_ID: ${{ env.MACOS_CERT_P12 != '' && secrets.MACOS_SIGN_ID || '' }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: |
           ./desktop/build.sh
+          # staple the app itself before it goes into the disk image, so a first launch works offline
+          if [ -n "$SIGN_ID" ] && [ -n "$NOTARY_KEY_P8" ]; then
+            echo "$NOTARY_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+            ditto -c -k --keepParent dist/Plainnote.app "$RUNNER_TEMP/app.zip"
+            xcrun notarytool submit "$RUNNER_TEMP/app.zip" --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --wait
+            rm -f "$RUNNER_TEMP/notary.p8"
+            xcrun stapler staple dist/Plainnote.app
+            xcrun stapler validate dist/Plainnote.app
+          fi
           VER=$(node -p "require('./package.json').version")
           mkdir -p "$RUNNER_TEMP/dmg"
           cp -R dist/Plainnote.app "$RUNNER_TEMP/dmg/"
