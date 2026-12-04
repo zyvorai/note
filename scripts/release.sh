@@ -84,8 +84,27 @@ PATH="$(dirname "$(command -v "$NODE22")"):$PATH" node scripts/build-sea.js >/de
 CLI=dist/plainnote-darwin-arm64
 [[ -x $CLI ]] || die "darwin binary was not built"
 
-say "App and disk image"
+notarize() {   # submit a zip or dmg and stop unless Apple accepts it
+  xcrun notarytool submit "$1" --keychain-profile "$PROFILE" --wait --output-format json > "$WORK/notary.json" || true
+  STATUS=$(node -p "require('$WORK/notary.json').status" 2>/dev/null || echo unknown)
+  if [[ $STATUS != Accepted ]]; then
+    ID=$(node -p "require('$WORK/notary.json').id" 2>/dev/null || true)
+    [[ -n $ID ]] && xcrun notarytool log "$ID" --keychain-profile "$PROFILE" || true
+    die "notarization of $(basename "$1") $STATUS; the tag $TAG is already pushed, fix and publish by hand"
+  fi
+}
+
+say "App"
 SIGN_ID="$SIGN_ID" ./desktop/build.sh >/dev/null
+
+# the app gets its own ticket before it goes into the disk image, so a first launch works offline
+say "Notarize and staple the app (waits for Apple)"
+ditto -c -k --keepParent dist/Plainnote.app "$WORK/app.zip"
+notarize "$WORK/app.zip"
+xcrun stapler staple dist/Plainnote.app >/dev/null
+xcrun stapler validate dist/Plainnote.app >/dev/null
+
+say "Disk image"
 mkdir "$WORK/dmg"
 cp -R dist/Plainnote.app "$WORK/dmg/"
 ln -s /Applications "$WORK/dmg/Applications"
@@ -93,14 +112,8 @@ DMG=dist/Plainnote-$VER-universal.dmg
 hdiutil create -quiet -volname Plainnote -srcfolder "$WORK/dmg" -ov -format UDZO "$DMG"
 codesign --force --timestamp --sign "$SIGN_ID" "$DMG"
 
-say "Notarize (waits for Apple)"
-xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait --output-format json > "$WORK/notary.json" || true
-STATUS=$(node -p "require('$WORK/notary.json').status" 2>/dev/null || echo unknown)
-if [[ $STATUS != Accepted ]]; then
-  ID=$(node -p "require('$WORK/notary.json').id" 2>/dev/null || true)
-  [[ -n $ID ]] && xcrun notarytool log "$ID" --keychain-profile "$PROFILE" || true
-  die "notarization $STATUS; the tag $TAG is already pushed, fix and publish by hand"
-fi
+say "Notarize the disk image (waits for Apple)"
+notarize "$DMG"
 xcrun stapler staple "$DMG" >/dev/null
 xcrun stapler validate "$DMG" >/dev/null
 spctl -a -vv -t install "$DMG"
