@@ -417,6 +417,7 @@ button.danger{color:var(--danger)}button.pri.danger{background:var(--danger);col
 #pv .flash{background:var(--sel);transition:background 1s}
 @media print{#pv .hlink,#pv .cpy{display:none!important}}
 #list .item .snip{display:block;margin-top:1px;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .item.on .snip{color:inherit;opacity:.85}
 #list .empty button{display:block;margin:10px auto 0}#ss{cursor:pointer}
 
 /* touch: comfortable targets everywhere, and a pull-to-refresh that shows itself */

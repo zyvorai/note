@@ -18,6 +18,8 @@ test('palette: grouped, fuzzy with highlights, recents, platform hints, switcher
     assert.deepEqual(heads.slice(0, 3), ['Notes', 'View', 'Find']); assert.ok(heads.includes('Privacy') && heads.includes('Help and settings')); assert.ok(!heads.includes('Recent'), 'no recents yet');
     assert.equal(await ev("document.querySelectorAll('#swl .item').length === COMMANDS.length"), true, 'every command is listed once');
     assert.match((await rowsText()).find((t) => /^New note/.test(t)), /(⌘|Ctrl\+)N$/);
+    const sizes = (await rowsText()).filter((t) => /^(Larger|Smaller|Reset) text/.test(t));
+    assert.equal(sizes.length, 3); for (const t of sizes) assert.match(t, /(⌘|Ctrl\+)[+−0]$/, 'text size commands show their whole shortcut');
     // typing ranks by fuzzy match and highlights the matched letters
     await typeInto('#swq', 'tg'); await settle(); assert.equal((await rowsText())[0].replace(/(⌘|Ctrl\+).*$/, '').trim(), 'Toggle graph view'); assert.ok(await ev("document.querySelector('#swl .item.on mark')"), 'matched letters are marked');
     assert.equal(await ev("[...document.querySelectorAll('#swl .item')].every((i) => i.querySelector('mark'))"), true);
@@ -57,5 +59,15 @@ test('formatting shortcuts in the editor', { skip: !CHROME && 'Chrome not found'
     await select(5, 9); await key('C', { ctrl: true, alt: true }); assert.equal(await text(), 'make `word` bold\nplain line', 'inline code'); await key('C', { ctrl: true, alt: true });
     await select(3, 3); await key('H', { ctrl: true, alt: true }); assert.match(await text(), /^# make word bold/, 'cycles the heading level'); await key('H', { ctrl: true, alt: true }); assert.match(await text(), /^## make word bold/);
     await until("!dirty", 'saved'); assert.match(s.read('N.md'), /^## make word bold/); assert.deepEqual(s.errors, []);
+  } finally { s.close(); }
+});
+
+test('the selected note keeps a readable preview line', { skip: !CHROME && 'Chrome not found', timeout: 90000 }, async () => {
+  const s = await session({ files: { 'N.md': 'a preview line' } });
+  try {
+    const { ev, until } = s;
+    await ev("open('N', false)"); await until("!!document.querySelector('#list .item.on .snip')", 'selected row');
+    await ev("document.documentElement.classList.remove('blur')");
+    assert.equal(await ev("getComputedStyle(document.querySelector('#list .item.on .snip')).color === getComputedStyle(document.querySelector('#list .item.on')).color"), true);
   } finally { s.close(); }
 });

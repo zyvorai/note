@@ -1013,19 +1013,31 @@ function exportHtml() {
   a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = title + '.html';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+const wikiTarget = /\[\[(\s*)([^\]|#^\n]+)(?=[|\]#^])/g;           // the note named by a [[link]], without its heading, block or label
 // Move/rename a note on disk and keep everything that points at it working (links, pins, the open note).
 async function renameNote(from, to) {
   await flush();
+  // Which written targets point at this note has to be asked before the rename: [[Note]], [[note]] and [[folder/Note]] all can.
+  const written = new Set();
+  for (const o of notes.values()) for (const m of o.text.matchAll(wikiTarget)) { const t = m[2].trim(); if (t === from || (!notes.has(t) && nameIndex().get(t.toLowerCase()) === from)) written.add(t); }
   try { await api('/api/rename', { method: 'POST', body: JSON.stringify({ from, to }) }); }
   catch (e) { say('Rename failed: ' + (e.message === 'exists' ? 'a note with that name already exists' : e.message)); return false; }
   const n = notes.get(from); notes.delete(from); n.name = to; notes.set(to, n); aliasMap = null;
   if (keyring.has(from)) { keyring.set(to, keyring.get(from)); keyring.delete(from); }
   tabs.forEach((t) => { if (t.name === from) t.name = to; }); renderTabs(); saveTabs();
   if (split === from) { split = to; try { localStorage.setItem('split', to); } catch {} renderSplit(); }
-  const re = new RegExp(`\\[\\[(\\s*)${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*)(?=[|\\]#^])`, 'g');
+  // A short link stays short when the new short name leads to this note, and is left alone if it still does (a move to another folder).
+  const short = to.slice(to.lastIndexOf('/') + 1), shortOk = !notes.has(short) ? nameIndex().get(short.toLowerCase()) === to : short === to;
+  const retarget = (t) => {
+    if (t === from || t.toLowerCase() === from.toLowerCase()) return to;
+    if (shortOk && t.toLowerCase() === short.toLowerCase()) return t;
+    return shortOk ? short : to;
+  };
   const linkSaves = [];
-  for (const o of notes.values()) if (o.text.match(re)) {            // keep links working, including [[Note#Heading]] and [[Note^id]]
-    o.text = o.text.replace(re, `[[$1${to}$2`);
+  for (const o of notes.values()) {                                  // keep links working, including [[Note#Heading]] and [[Note^id]]
+    const text = o.text.replace(wikiTarget, (m, a, t) => { const k = t.trim(); if (!written.has(k)) return m; return `[[${a}${retarget(k)}${t.slice(t.trimEnd().length)}`; });
+    if (text === o.text) continue;
+    o.text = text;
     linkSaves.push(putNote(o, o.text).then((r) => { o.base = r.mtime; return true; }, () => false)); }
   if (pins.delete(from)) { pins.add(to); savePins(); }
   if (to.includes('/')) { const d = to.slice(0, to.lastIndexOf('/')); for (let i = d.indexOf('/'); i >= 0; i = d.indexOf('/', i + 1)) openFolders.add(d.slice(0, i)); openFolders.add(d); saveOpenFolders(); }
@@ -1193,9 +1205,9 @@ const COMMANDS = [
   { id: 'gfind', name: 'Find and replace in all notes', hint: 'Ctrl/Cmd+Shift+H', run: () => openGlobalFind() },
   { id: 'export', name: 'Export this note as HTML', run: () => exportHtml() },
   { id: 'theme', name: 'Cycle theme (auto / light / dark)', hint: 'Ctrl/Cmd+Shift+L', run: () => $('#theme').click() },
-  { id: 'bigger', name: 'Larger text', hint: 'Ctrl/Cmd +', run: () => setFontSize(fontSize + 1, true) },
-  { id: 'smaller', name: 'Smaller text', hint: 'Ctrl/Cmd −', run: () => setFontSize(fontSize - 1, true) },
-  { id: 'reset', name: 'Reset text size', hint: 'Ctrl/Cmd 0', run: () => setFontSize(14, true) },
+  { id: 'bigger', name: 'Larger text', hint: 'Ctrl/Cmd+Plus', run: () => setFontSize(fontSize + 1, true) },
+  { id: 'smaller', name: 'Smaller text', hint: 'Ctrl/Cmd+−', run: () => setFontSize(fontSize - 1, true) },
+  { id: 'reset', name: 'Reset text size', hint: 'Ctrl/Cmd+0', run: () => setFontSize(14, true) },
   { id: 'sync', name: 'Sync now', run: () => $('#sync').click() },
   { id: 'trash', name: 'Show trash', run: () => $('#trash').click() },
   { id: 'focus', name: 'Toggle focus mode', hint: 'Ctrl/Cmd+Shift+F', run: () => toggleFocus() },
@@ -1232,6 +1244,7 @@ window.plainnote = {
   async run(id) { await this.ready; const c = COMMANDS.find((x) => x.id === id); (c ? c.run : EXTRA[id])?.(); },
   async openNote(name, create) { await this.ready; await load(); await open(name, !!create); },   // reload first: the note may have just been written on disk
   setKeyboard(px) { setKeyboard(px); },
+  notice(msg) { say(msg, { toast: true }); },                      // the Mac app reports what it did, e.g. where an export was saved
   setInset(px) { if (px >= 0 && px < 200) document.documentElement.style.setProperty('--tb', px + 'px'); },   // toolbar height from AppKit
   setAccent(hex) {                                                  // the Mac app passes the system accent colour
     if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
@@ -1320,7 +1333,7 @@ const CMD_GROUPS = [
   ['Help and settings', ['settings', 'tour', 'shortcuts']],
 ];
 const CMD_GROUP = new Map(); for (const [g, ids] of CMD_GROUPS) ids.forEach((id) => CMD_GROUP.set(id, g));
-const hintLabel = (h) => (!h ? '' : h.split('+').map((k) => (isMac ? { 'Ctrl/Cmd': '⌘', Cmd: '⌘', Ctrl: '⌃', Shift: '⇧', Alt: '⌥' }[k] || k : k === 'Ctrl/Cmd' ? 'Ctrl' : k)).join(isMac ? '' : '+'));
+const hintLabel = (h) => (!h ? '' : h.split('+').map((k) => (k === 'Plus' ? '+' : isMac ? { 'Ctrl/Cmd': '⌘', Cmd: '⌘', Ctrl: '⌃', Shift: '⇧', Alt: '⌥' }[k] || k : k === 'Ctrl/Cmd' ? 'Ctrl' : k)).join(isMac ? '' : '+'));
 const cmdHint = (c) => (c.id && settings.hotkeys && settings.hotkeys[c.id] ? MD.comboLabel(settings.hotkeys[c.id], isMac) : hintLabel(c.hint));       // your own shortcut wins over the built-in one
 const recentCmds = () => { try { return JSON.parse(localStorage.getItem('recentCmds') || '[]').filter((x) => typeof x === 'string'); } catch { return []; } };
 const pushRecentCmd = (id) => { try { localStorage.setItem('recentCmds', JSON.stringify([id, ...recentCmds().filter((x) => x !== id)].slice(0, 6))); } catch {} };

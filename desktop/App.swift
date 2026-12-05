@@ -5,13 +5,14 @@
 import Cocoa
 import WebKit
 
-final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate, WKDownloadDelegate {
     var window: NSWindow!
     var web: WKWebView!
     var effect: NSView!                  // translucent (or glass) sidebar behind the web view (see Window.swift)
     var lastMouseDown: NSEvent?          // used to start window drags requested by the page
     var pageReady = false                // the page finished loading; until then URL/file opens are queued
     var pending: [URL] = []
+    var downloads: [ObjectIdentifier: URL] = [:]
     var statusItem: NSStatusItem?
     var capture: CapturePanel?
     var server: Process?
@@ -160,13 +161,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let urls = pending; pending = []
         urls.forEach(handle)
     }
+    // <input type=file> (import notes, restore a backup, attach files): WKWebView shows nothing unless the app opens the panel.
+    func webView(_ w: WKWebView, runOpenPanelWith params: WKOpenPanelParameters, initiatedByFrame f: WKFrameInfo, completionHandler c: @escaping ([URL]?) -> Void) {
+        let p = NSOpenPanel()
+        p.canChooseDirectories = params.allowsDirectories; p.canChooseFiles = !params.allowsDirectories
+        p.allowsMultipleSelection = params.allowsMultipleSelection
+        if let win = window, win.isVisible { p.beginSheetModal(for: win) { c($0 == .OK ? p.urls : nil) } }
+        else { c(p.runModal() == .OK ? p.urls : nil) }
+    }
+
+    // MARK: downloads — "Export as HTML" and "Save PNG" are download links. Without this the window navigates to the file instead.
+    func webView(_ w: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
+    func download(_ d: WKDownload, decideDestinationUsing r: URLResponse, suggestedFilename: String, completionHandler c: @escaping (URL?) -> Void) {
+        let fm = FileManager.default
+        var dir = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Downloads")
+        if !fm.fileExists(atPath: dir.path) { dir = URL(fileURLWithPath: NSHomeDirectory()) }
+        let name = (suggestedFilename as NSString).lastPathComponent as NSString
+        var url = dir.appendingPathComponent(name as String), n = 2
+        while fm.fileExists(atPath: url.path) {                 // never replace a file that is already there
+            url = dir.appendingPathComponent("\(name.deletingPathExtension) \(n).\(name.pathExtension)"); n += 1
+        }
+        downloads[ObjectIdentifier(d)] = url
+        c(url)
+    }
+    func downloadDidFinish(_ d: WKDownload) {
+        if let u = downloads.removeValue(forKey: ObjectIdentifier(d)) { notice("Saved \(u.lastPathComponent) to \(u.deletingLastPathComponent().path)") }
+    }
+    func download(_ d: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        downloads.removeValue(forKey: ObjectIdentifier(d)); notice("Export failed: \(error.localizedDescription)")
+    }
+    func notice(_ msg: String) {
+        guard let data = try? JSONSerialization.data(withJSONObject: [msg]), let list = String(data: data, encoding: .utf8) else { return }
+        js("plainnote.notice(\(list)[0])")
+    }
+
     // target=_blank links and external URLs open in the default browser.
     func webView(_ w: WKWebView, createWebViewWith c: WKWebViewConfiguration, for a: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let u = a.request.url { NSWorkspace.shared.open(u) }
         return nil
     }
     func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        if let u = a.request.url, let h = u.host, h != "127.0.0.1" { NSWorkspace.shared.open(u); decisionHandler(.cancel) }
+        if a.shouldPerformDownload { decisionHandler(.download) }
+        else if let u = a.request.url, let h = u.host, h != "127.0.0.1" { NSWorkspace.shared.open(u); decisionHandler(.cancel) }
         else { decisionHandler(.allow) }
     }
 }
