@@ -134,11 +134,12 @@ done
 
 # ---- publish ----
 say "Publish $TAG"
+(cd dist && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")      # users check the download against this
 retry() { local n; for n in 1 2 3 4; do "$@" && return 0; echo "attempt $n failed, retrying…" >&2; sleep $((n * 5)); done; return 1; }   # GitHub's upload API occasionally answers 5xx
 if gh release view "$TAG" >/dev/null 2>&1; then          # CI's release job already ran; replace its macOS assets
-  retry gh release upload "$TAG" "$DMG" "$CLI" "$WORK"/ci/plainnote-* --clobber || die "upload failed; the release is incomplete: RESUME=1 $0 $VER"
+  retry gh release upload "$TAG" "$DMG" "$DMG.sha256" "$CLI" "$WORK"/ci/plainnote-* --clobber || die "upload failed; the release is incomplete: RESUME=1 $0 $VER"
 else
-  retry gh release create "$TAG" --title "$TAG" --verify-tag --generate-notes "$DMG" "$CLI" "$WORK"/ci/plainnote-* || die "release creation failed: RESUME=1 $0 $VER"
+  retry gh release create "$TAG" --title "$TAG" --verify-tag --generate-notes "$DMG" "$DMG.sha256" "$CLI" "$WORK"/ci/plainnote-* || die "release creation failed: RESUME=1 $0 $VER"
 fi
 echo
 gh release view "$TAG" --json url,assets -q '.url, (.assets[] | "  " + .name)'
