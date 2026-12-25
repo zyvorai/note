@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/plainnote-banner-dark.png">
-  <img src="docs/social/plainnote-banner-light.png" width="840" alt="Plainnote: Notes that feel instant. Files you own.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="Plainnote: Notes that feel instant. Files you own.">
 
 [![Release](https://img.shields.io/github/v/release/zyvorai/note?label=release&color=0071e3)](https://github.com/zyvorai/note/releases/latest)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
