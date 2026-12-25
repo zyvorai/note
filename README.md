@@ -2,6 +2,8 @@
 
 <img src="docs/assets/hero.svg" width="100%" alt="Plainnote: Notes that feel instant. Files you own.">
 
+<p align="center"><b>A folder of Markdown files that behaves like a connected notebook.</b></p>
+
 [![Release](https://img.shields.io/github/v/release/zyvorai/note?label=release&color=0071e3)](https://github.com/zyvorai/note/releases/latest)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
@@ -36,15 +38,58 @@ Windows (x64) and Linux (x64) executables are on the [0.14.2 release](https://gi
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Plain files** | Every note is a Markdown file in your folder, with subfolders. Anything that reads Markdown can open it. |
-| **Links and graph** | `[[Wikilinks]]`, backlinks, `#tags` and a graph view you can drag, pan and zoom. Renaming a note updates links to it. [Reference](docs/REFERENCE.md#features) |
-| **Writing** | Live syntax highlighting, a slash menu, a command palette, templates, diagrams, math and charts. [Guide](docs/GUIDE.md#attachments-diagrams-math-and-charts) |
-| **Safety net** | Autosave, a `.trash/` folder, version history, conflict copies and zip backups. [Guide](docs/GUIDE.md#version-history) |
-| **Encrypted notes** | Encrypt single notes with a passphrase (AES-256-GCM). There is no recovery if you forget it. [Guide](docs/GUIDE.md#encrypted-notes) |
-| **Import** | Bring in notes from Obsidian, Notion, Evernote, Bear and others without overwriting. [Guide](docs/GUIDE.md#importing-your-notes) |
-| **Sync** | Git sync, manual or every 2 minutes, or keep the folder in iCloud Drive, Dropbox or Syncthing. [Reference](docs/REFERENCE.md#sync) |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Plain files**<br>
+Every note is a Markdown file in your folder, with subfolders. Anything that reads Markdown can open it.
+
+</td>
+<td width="50%" valign="top">
+
+**Links and graph**<br>
+`[[Wikilinks]]`, backlinks, `#tags` and a graph view you can drag, pan and zoom. Renaming a note updates links to it. [Reference](docs/REFERENCE.md#features)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Writing**<br>
+Live syntax highlighting, a slash menu, a command palette, templates, diagrams, math and charts. [Guide](docs/GUIDE.md#attachments-diagrams-math-and-charts)
+
+</td>
+<td width="50%" valign="top">
+
+**Safety net**<br>
+Autosave, a `.trash/` folder, version history, conflict copies and zip backups. [Guide](docs/GUIDE.md#version-history)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Encrypted notes**<br>
+Encrypt single notes with a passphrase (AES-256-GCM). There is no recovery if you forget it. [Guide](docs/GUIDE.md#encrypted-notes)
+
+</td>
+<td width="50%" valign="top">
+
+**Import**<br>
+Bring in notes from Obsidian, Notion, Evernote, Bear and others without overwriting. [Guide](docs/GUIDE.md#importing-your-notes)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**Sync**<br>
+Git sync, manual or every 2 minutes, or keep the folder in iCloud Drive, Dropbox or Syncthing. [Reference](docs/REFERENCE.md#sync)
+
+</td>
+</tr>
+</table>
 
 <a id="shortcuts"></a>
 
