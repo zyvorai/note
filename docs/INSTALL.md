@@ -1,4 +1,4 @@
-# Install Plainnote
+# Install Smriti
 
 Downloads, per-platform notes and how to uninstall.
 
@@ -13,6 +13,8 @@ Download from the [releases page](https://github.com/zyvorai/note/releases). The
 | **Linux** (x64) | `plainnote-linux-x64` |
 | **macOS** (Apple Silicon, single file) | `plainnote-darwin-arm64` |
 | **iPhone and iPad** | native app, not a download on the releases page (see below) |
+
+> Smriti was called Plainnote. The 0.16.0 download still has the old name and icon; the next release changes them.
 
 ## macOS
 
@@ -42,7 +44,7 @@ plainnote --no-window          # server only, open the printed URL yourself
 
 ## iPhone and iPad
 
-A native app that bundles the same interface and needs no server and no network. It opens notes in a reading view (tap the text to edit), has a tab bar, bottom-sheet panels, note previews, haptics and a formatting bar above the keyboard, and follows light/dark mode. Notes live in the app's own *Files → On My iPhone → Plainnote* folder, or any folder you pick in **Settings → Notes folder** (iCloud Drive keeps it in sync with your Mac). Git sync is a desktop feature; on iOS use iCloud Drive or another Files provider.
+A native app that bundles the same interface and needs no server and no network. It opens notes in a reading view (tap the text to edit), has a tab bar, bottom-sheet panels, note previews, haptics and a formatting bar above the keyboard, and follows light/dark mode. Notes live in the app's own *Files → On My iPhone → Smriti* folder, or any folder you pick in **Settings → Notes folder** (iCloud Drive keeps it in sync with your Mac). Git sync is a desktop feature; on iOS use iCloud Drive or another Files provider.
 
 ## Uninstall (macOS)
 

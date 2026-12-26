@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" width="100%" alt="Plainnote: Notes that feel instant. Files you own.">
+<img src="docs/assets/hero.svg" width="100%" alt="Smriti: Notes that feel instant. Files you own.">
 
 <p align="center"><b>A folder of Markdown files that behaves like a connected notebook.</b></p>
 
@@ -13,14 +13,16 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/graph-dark.png">
-  <img alt="Plainnote graph view: linked sample notes drawn as a network, with the note list and tags in the sidebar." src="docs/assets/graph-light.png">
+  <img alt="Smriti graph view: linked sample notes drawn as a network, with the note list and tags in the sidebar." src="docs/assets/graph-light.png">
 </picture>
 
 A lightweight, local-first notes app. Your notes are plain Markdown files in a folder you choose. No accounts, no telemetry.
 
-This repository is the public home of Plainnote: downloads, the website, issues and licensing. The application source is not published here.
+This repository is the public home of Smriti: downloads, the website, issues and licensing. The application source is not published here.
 
 <a id="install"></a>
+
+> Smriti was called Plainnote. The 0.16.0 download still has the old name and icon; the next release changes them.
 
 ## Quickstart
 

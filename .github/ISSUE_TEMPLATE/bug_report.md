@@ -12,6 +12,6 @@ labels: bug
 1.
 
 **Environment**
-- Plainnote version:
+- Smriti version:
 - OS and app (macOS, Windows, Linux, iPhone or iPad):
 - Node.js version (macOS app):

@@ -1,4 +1,4 @@
-# Plainnote reference
+# Smriti reference
 
 The full feature list, shortcuts, sync, and privacy and security.
 
@@ -63,7 +63,7 @@ Authentication is whatever git already uses on your machine (SSH keys, credentia
 
 ## Privacy and security
 
-Plainnote has no accounts, no analytics and no telemetry; the developer receives no information about you or your notes. See the [privacy policy](https://zyvorai.github.io/note/privacy.html).
+Smriti has no accounts, no analytics and no telemetry; the developer receives no information about you or your notes. See the [privacy policy](https://zyvorai.github.io/note/privacy.html).
 
 - Listens on `127.0.0.1` only and rejects requests whose `Host` isn't localhost (DNS-rebinding) or whose `Origin` is another site.
 - Note paths are confined to the notes folder; only image files are served from it, SVGs sandboxed.

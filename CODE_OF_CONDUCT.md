@@ -1,6 +1,6 @@
 # Code of Conduct
 
-We want Plainnote to be a friendly, harassment-free space for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+We want Smriti to be a friendly, harassment-free space for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
 **Expected behaviour**
 

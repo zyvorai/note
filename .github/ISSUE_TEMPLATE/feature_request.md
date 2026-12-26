@@ -8,4 +8,4 @@ labels: enhancement
 
 **What would you like to see?**
 
-**Does it fit the project?** Plainnote stays local-first and plain-Markdown. Mention any trade-offs you see.
+**Does it fit the project?** Smriti stays local-first and plain-Markdown. Mention any trade-offs you see.

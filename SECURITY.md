@@ -6,7 +6,7 @@ Please **do not** open a public issue. Use GitHub's private reporting: **Securit
 
 ## Threat model
 
-Plainnote is a single-user, local app:
+Smriti is a single-user, local app:
 
 - The server listens on `127.0.0.1` only and rejects requests whose `Host` is not localhost (DNS rebinding) or whose `Origin` is another site (CSRF).
 - Note paths are confined to the notes folder; only image files are served from it, with SVG sandboxed.
