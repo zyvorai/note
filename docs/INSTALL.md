@@ -4,7 +4,7 @@ Downloads, per-platform notes and how to uninstall.
 
 [Back to the README](../README.md)
 
-Download from the [releases page](https://github.com/zyvorai/note/releases). The [latest release](https://github.com/zyvorai/note/releases/latest) has the macOS files. The Windows and Linux executables are on the [0.14.2 release](https://github.com/zyvorai/note/releases/tag/v0.14.2), which is older than the macOS app and lacks changes made since.
+Download from the [releases page](https://github.com/zyvorai/note/releases). The [latest release](https://github.com/zyvorai/note/releases/latest) has the macOS app and the Windows (x64) and Linux (x64, arm64) executables.
 
 | Platform | Asset |
 |---|---|

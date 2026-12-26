@@ -34,7 +34,7 @@ On macOS (Apple Silicon and Intel):
 
 Notes go in `~/Notes` unless you pick another folder with **File → Choose Notes Folder…**. You can point it at an existing Obsidian vault or any folder of `.md` files.
 
-Windows (x64) and Linux (x64) executables are on the [0.14.2 release](https://github.com/zyvorai/note/releases/tag/v0.14.2), not on the latest one. See [Install](docs/INSTALL.md).
+Windows (x64) and Linux (x64, arm64) executables are on the [latest release](https://github.com/zyvorai/note/releases/latest) and need no Node.js. See [Install](docs/INSTALL.md).
 
 <a id="features"></a>
 
@@ -106,7 +106,7 @@ Git sync, manual or every 2 minutes, or keep the folder in iCloud Drive, Dropbox
 
 ## Limits
 
-The editor is a plain textarea, not a full code editor. The graph layout is O(n²): fine for a few hundred notes. The Windows/Linux builds are from an older release (0.14.2) and have not been tested by hand on those systems; the macOS app needs Node installed.
+The editor is a plain textarea, not a full code editor. The graph layout is O(n²): fine for a few hundred notes. The Windows/Linux builds have had only a start-and-save smoke test (Windows under Wine, not on real Windows); the macOS app needs Node installed.
 
 ## Contributing
 
