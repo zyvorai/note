@@ -22,15 +22,15 @@ This repository is the public home of Smriti: downloads, the website, issues and
 
 <a id="install"></a>
 
-> Smriti was called Plainnote. The 0.16.0 download still has the old name and icon; the next release changes them.
+> Smriti was called Plainnote. Your notes and settings carry over; delete the old Plainnote app after installing 0.17.0 or later.
 
 ## Quickstart
 
 On macOS (Apple Silicon and Intel):
 
 1. Install [Node.js](https://nodejs.org) 20 or later: `brew install node`.
-2. Download `Plainnote-<version>-universal.dmg` from the [latest release](https://github.com/zyvorai/note/releases/latest).
-3. Open the DMG and drag **Plainnote** to Applications.
+2. Download `Smriti-<version>-universal.dmg` from the [latest release](https://github.com/zyvorai/note/releases/latest).
+3. Open the DMG and drag **Smriti** to Applications.
 
 Notes go in `~/Notes` unless you pick another folder with **File → Choose Notes Folder…**. You can point it at an existing Obsidian vault or any folder of `.md` files.
 

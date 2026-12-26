@@ -8,17 +8,17 @@ Download from the [releases page](https://github.com/zyvorai/note/releases). The
 
 | Platform | Asset |
 |---|---|
-| **macOS** (universal, Apple Silicon and Intel) | `Plainnote-<version>-universal.dmg` |
+| **macOS** (universal, Apple Silicon and Intel) | `Smriti-<version>-universal.dmg` |
 | **Windows** (x64) | `plainnote-win32-x64.exe` |
 | **Linux** (x64) | `plainnote-linux-x64` |
 | **macOS** (Apple Silicon, single file) | `plainnote-darwin-arm64` |
 | **iPhone and iPad** | native app, not a download on the releases page (see below) |
 
-> Smriti was called Plainnote. The 0.16.0 download still has the old name and icon; the next release changes them.
+> Smriti was called Plainnote. Your notes and settings carry over; delete the old Plainnote app after installing 0.17.0 or later.
 
 ## macOS
 
-Install [Node.js](https://nodejs.org) 20 or later (`brew install node`), open the DMG and drag **Plainnote** to Applications. To upgrade, quit Plainnote and replace the app; notes and settings stay.
+Install [Node.js](https://nodejs.org) 20 or later (`brew install node`), open the DMG and drag **Smriti** to Applications. To upgrade, quit Smriti and replace the app; notes and settings stay.
 
 The app starts its notes server on a free local port, shows it in a native window and stops it on quit. **File → Choose Notes Folder…** switches folders (default `~/Notes`).
 
@@ -27,7 +27,7 @@ Integrations:
 - **Quick capture**: press **Ctrl+Option+N** anywhere to jot a line into today's daily note without leaving what you're doing (⌘↩ saves, esc cancels).
 - **`plainnote://` links**: `plainnote://open/<note>`, `plainnote://today`, `plainnote://new?title=…&text=…`.
 - **Open files and folders**: open a `.md` file from Finder, or drop a folder on the Dock icon to use it as your notes folder.
-- **Services**: select text in any app, then *Services ▸ New Plainnote from Selection*.
+- **Services**: select text in any app, then *Services ▸ New Smriti from Selection*.
 - **Share** the open note from the File menu, and sync notifications when the app is in the background.
 
 ## Windows and Linux
@@ -48,6 +48,6 @@ A native app that bundles the same interface and needs no server and no network.
 
 ## Uninstall (macOS)
 
-Quit Plainnote and move it from Applications to the Trash. Your notes folder (`~/Notes` unless you chose another) is not touched. To remove the app's settings and window data as well, delete `~/Library/Preferences/dev.plainnote.app.plist`, `~/Library/WebKit/dev.plainnote.app`, `~/Library/Caches/dev.plainnote.app` and `~/Library/HTTPStorages/dev.plainnote.app`.
+Quit Smriti and move it from Applications to the Trash. Your notes folder (`~/Notes` unless you chose another) is not touched. To remove the app's settings and window data as well, delete `~/Library/Preferences/dev.plainnote.app.plist`, `~/Library/WebKit/dev.plainnote.app`, `~/Library/Caches/dev.plainnote.app` and `~/Library/HTTPStorages/dev.plainnote.app`.
 
 On Windows and Linux, delete the executable; your notes folder is not touched.
