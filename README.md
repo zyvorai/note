@@ -114,10 +114,9 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 
 ## Licence
 
-**Free** on up to 3 nodes for your own use, production included.\
-**Free to evaluate** for 60 days on any number of nodes (not for production).\
-**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
+**Free to evaluate** for 30 days. After that the app is read-only until you enter a licence.\
+**Licence:** ₹499, one-time, one device, with a year of updates: [buy](https://zyvor.dev/buy#smriti) · sales@zyvor.dev
 
 Covered by the [Zyvor Production Licence v2.0](LICENSE) with the
-[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+[Evaluation Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
 Earlier releases keep the licence they shipped with.
