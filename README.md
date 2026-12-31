@@ -24,6 +24,8 @@ This repository is the public home of Smriti: downloads, the website, issues and
 
 > Smriti was called Plainnote. Your notes and settings carry over; delete the old Plainnote app after installing 0.17.0 or later.
 
+> **Mac App Store:** *Zyvor Smriti* has been submitted to Apple and is awaiting review, so it is not available there yet. The store edition has its own [privacy policy](https://zyvorai.github.io/note/privacy.html).
+
 ## Quickstart
 
 On macOS (Apple Silicon and Intel):
