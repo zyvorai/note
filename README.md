@@ -38,6 +38,14 @@ Notes go in `~/Notes` unless you pick another folder with **File → Choose Note
 
 Windows (x64) and Linux (x64, arm64) executables are on the [latest release](https://github.com/zyvorai/note/releases/latest) and need no Node.js. See [Install](docs/INSTALL.md).
 
+## Coming in the next version
+
+These are not in the current download or in the version waiting for Mac App Store review.
+
+- **Filter and sort the note list**: pinned, with open tasks, changed today or in the last 7 days; newest first, oldest first or by name.
+- **Copy a whole note** as Markdown, plain text or formatted text. Encrypted notes are not copied this way.
+- **More in the Mac menu bar**: pinned and recent notes, and how many tasks are due.
+
 <a id="features"></a>
 
 ## What you get
